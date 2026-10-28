@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?:
   );
 }
 
-export function Panel({ className, children, title, action }: { className?: string; children: ReactNode; title?: string; action?: ReactNode }) {
+export function Panel({ className, children, title, action }: { className?: string | undefined; children: ReactNode; title?: string; action?: ReactNode }) {
   return (
     <section className={cn("rounded-xl border bg-card p-5 shadow-card", className)}>
       {title && (
@@ -41,7 +41,7 @@ export function Tag({ tone = "default", children, className }: { tone?: keyof ty
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium", tones[tone], className)}>{children}</span>;
 }
 
-export function DemoBadge({ className }: { className?: string }) {
+export function DemoBadge({ className }: { className?: string | undefined }) {
   return <Tag tone="warning" className={className}>Demo data</Tag>;
 }
 
