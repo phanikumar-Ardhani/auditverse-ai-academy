@@ -14,7 +14,7 @@ export const Route = createFileRoute("/ai-lab")({
 const icons = { gov: BrainCircuit, mrm: Gauge, pi: Syringe, sec: ShieldAlert, reg: Scale } as const;
 
 function AiLab() {
-  const [active, setActive] = useState(labModules[0].id);
+  const [active, setActive] = useState(labModules[0]!.id);
   const m = labModules.find((x) => x.id === active)!;
   return (
     <>

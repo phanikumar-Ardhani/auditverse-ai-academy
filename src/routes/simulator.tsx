@@ -12,7 +12,7 @@ export const Route = createFileRoute("/simulator")({
 });
 
 function Simulator() {
-  const [sel, setSel] = useState(scenarios[0].id);
+  const [sel, setSel] = useState(scenarios[0]!.id);
   const s = scenarios.find((x) => x.id === sel)!;
   return (
     <>
