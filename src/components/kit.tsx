@@ -37,7 +37,7 @@ const tones = {
   danger: "bg-destructive/12 text-destructive",
   outline: "border text-muted-foreground",
 };
-export function Tag({ tone = "default", children, className }: { tone?: keyof typeof tones; children: ReactNode; className?: string }) {
+export function Tag({ tone = "default", children, className }: { tone?: keyof typeof tones; children: ReactNode; className?: string | undefined }) {
   return <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium", tones[tone], className)}>{children}</span>;
 }
 
