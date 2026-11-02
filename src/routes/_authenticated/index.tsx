@@ -4,7 +4,7 @@ import { courses, scenarios, upcomingTasks, certifications } from "@/data/conten
 import { DemoBadge, IconTile, Panel, ProgressBar, ProgressRing, Tag } from "@/components/kit";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => pageHead("Dashboard", "Your learning progress, recent courses, tasks and audit simulation progress."),
   component: Dashboard,
 });

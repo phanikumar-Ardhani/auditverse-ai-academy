@@ -6,7 +6,7 @@ import { IconTile, NotYetNotice, PageHeader, Panel, Tag } from "@/components/kit
 import { cn } from "@/lib/utils";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/ai-lab")({
+export const Route = createFileRoute("/_authenticated/ai-lab")({
   head: () => pageHead("AI Audit & Compliance Lab", "Explore AI governance, model risk, prompt injection, AI security and regulatory compliance."),
   component: AiLab,
 });
@@ -14,8 +14,9 @@ export const Route = createFileRoute("/ai-lab")({
 const icons = { gov: BrainCircuit, mrm: Gauge, pi: Syringe, sec: ShieldAlert, reg: Scale } as const;
 
 function AiLab() {
-  const [active, setActive] = useState(labModules[0]!.id);
-  const m = labModules.find((x) => x.id === active)!;
+  const [active, setActive] = useState(labModules[0]?.id ?? "");
+  const m = labModules.find((x) => x.id === active);
+  if (!m) return null;
   return (
     <>
       <PageHeader eyebrow="AI Audit & Compliance Lab" title="Audit AI with confidence" description="Hands-on modules for assessing AI systems and their controls." />

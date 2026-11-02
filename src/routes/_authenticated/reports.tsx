@@ -3,7 +3,7 @@ import { FileText } from "lucide-react";
 import { FutureWorkspace } from "@/components/FutureWorkspace";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/reports")({
+export const Route = createFileRoute("/_authenticated/reports")({
   head: () => pageHead("Reports & Workpapers", "Planned workspace for audit documentation and report generation."),
   component: () => (
     <FutureWorkspace eyebrow="Reports & Workpapers" title="Workpapers & reporting" icon={FileText}

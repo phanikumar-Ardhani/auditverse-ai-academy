@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import { NotYetNotice, PageHeader, Panel, Tag } from "@/components/kit";
+import { AccountProfile } from "@/components/auth/AccountProfile";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/settings")({
+export const Route = createFileRoute("/_authenticated/settings")({
   head: () => pageHead("Settings", "Account preferences and future integrations."),
   component: SettingsPage,
 });
@@ -14,14 +15,15 @@ const prefs = [
   { id: "digest", label: "Weekly progress digest" },
   { id: "compact", label: "Compact course cards" },
 ];
-const integrations = ["Account sign-in", "Cloud data sync", "AI assistant", "Framework knowledge graph"];
+const integrations = [ "Cloud data sync", "AI assistant", "Framework knowledge graph"];
 
 function SettingsPage() {
   const [on, setOn] = useState<Record<string, boolean>>({ reminders: true });
   return (
     <>
       <PageHeader eyebrow="Settings" title="Preferences" description="Manage how AuditVerse AI works for you." />
-      <div className="mb-6"><NotYetNotice>Accounts and saving aren't set up yet — changes here reset when you reload.</NotYetNotice></div>
+      <div className="mb-6"><NotYetNotice>Learning preference switches below are not saved yet — they reset when you reload.</NotYetNotice></div>
+      <AccountProfile />
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Account preferences">
           <ul className="divide-y">
