@@ -3,7 +3,7 @@ import { FileSearch } from "lucide-react";
 import { FutureWorkspace } from "@/components/FutureWorkspace";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/evidence")({
+export const Route = createFileRoute("/_authenticated/evidence")({
   head: () => pageHead("Evidence Intelligence", "Planned workspace for uploading and analysing audit evidence."),
   component: () => (
     <FutureWorkspace eyebrow="Evidence Intelligence" title="Evidence workspace" icon={FileSearch}

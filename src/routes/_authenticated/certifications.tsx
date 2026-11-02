@@ -4,7 +4,7 @@ import { certifications } from "@/data/content";
 import { IconTile, NotYetNotice, PageHeader, Panel, ProgressBar, Tag } from "@/components/kit";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/certifications")({
+export const Route = createFileRoute("/_authenticated/certifications")({
   head: () => pageHead("Certification Academy", "Study paths for CISA, CIA, CISSP, ISC2 CC and other professional certifications."),
   component: Certs,
 });

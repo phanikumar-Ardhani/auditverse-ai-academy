@@ -4,7 +4,7 @@ import { terms } from "@/data/content";
 import { DemoBadge, EmptyState, FilterChips, PageHeader, Panel, SearchBox, Tag } from "@/components/kit";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/dictionary")({
+export const Route = createFileRoute("/_authenticated/dictionary")({
   head: () => pageHead("Universal Dictionary", "Technical terms, full forms, acronyms, synonyms and examples for audit and security."),
   component: Dictionary,
 });

@@ -5,7 +5,7 @@ import { courses, courseTracks } from "@/data/content";
 import { DemoBadge, EmptyState, FilterChips, PageHeader, Panel, ProgressBar, SearchBox, Tag } from "@/components/kit";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/academy")({
+export const Route = createFileRoute("/_authenticated/academy")({
   head: () => pageHead("Learning Academy", "Courses for ITGC, ITAC, IT audit, cybersecurity, risk management and AI governance."),
   component: Academy,
 });

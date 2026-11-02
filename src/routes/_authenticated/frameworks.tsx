@@ -4,7 +4,7 @@ import { frameworks, frameworkCategories } from "@/data/content";
 import { EmptyState, FilterChips, NotYetNotice, PageHeader, Panel, SearchBox, Tag } from "@/components/kit";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/frameworks")({
+export const Route = createFileRoute("/_authenticated/frameworks")({
   head: () => pageHead("Framework Library", "Searchable catalogue of COBIT, ISO 27001, NIST, SOX, COSO, SOC 2, GDPR, AI RMF, ISO 42001 and more."),
   component: Frameworks,
 });

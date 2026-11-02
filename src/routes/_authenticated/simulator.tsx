@@ -6,14 +6,15 @@ import { DemoBadge, PageHeader, Panel, ProgressBar, Tag } from "@/components/kit
 import { cn } from "@/lib/utils";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/simulator")({
+export const Route = createFileRoute("/_authenticated/simulator")({
   head: () => pageHead("Audit Simulator", "Practise audit scenarios: evidence review, control testing, findings and remediation."),
   component: Simulator,
 });
 
 function Simulator() {
-  const [sel, setSel] = useState(scenarios[0]!.id);
-  const s = scenarios.find((x) => x.id === sel)!;
+  const [sel, setSel] = useState(scenarios[0]?.id ?? "");
+  const s = scenarios.find((x) => x.id === sel);
+  if (!s) return null;
   return (
     <>
       <PageHeader eyebrow="Audit Simulator" title="Practise real-world audit engagements" description="Work through scenarios from planning to remediation." actions={<DemoBadge />} />
