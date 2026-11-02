@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setState({ user: null, loading: false });
         void queryClient.cancelQueries().then(() => queryClient.clear());
         void router.invalidate();
-        void router.navigate({ to: "/auth", replace: true });
+        void router.navigate({ to: "/auth", search: { redirect: "/" }, replace: true });
       } else {
         // Run outside the auth callback to avoid locking the auth client.
         setTimeout(() => {
