@@ -14,3 +14,6 @@
 - Sidebar items are defined once in `src/config/navigation.ts`; every item must have a matching route file.
 - Shared UI primitives live in `src/components/kit.tsx`; the app shell wraps `<Outlet />` in `__root.tsx`.
 - Unbuilt features (AI, uploads, auth, persistence) must be labelled as not yet available, never faked.
+- Existing app pages live under the client-only `_authenticated` layout with unchanged URLs; `/auth` remains public so email confirmation can hydrate before navigation.
+- A single AuthProvider subscribes to identity transitions; protected server mutations use requireSupabaseAuth and user-scoped RLS, never user-supplied owner IDs or role writes.
+- Profiles are created by the existing signup trigger and display names are updated through a validated server function; user_roles is read-only to app users.

@@ -1,5 +1,9 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Loader2, LogOut, Menu, ShieldCheck, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { useAccount } from "@/components/auth/AuthProvider";
+import { supabase } from "@/integrations/supabase/client";
 import { useState, type ReactNode } from "react";
 import { navGroups } from "@/config/navigation";
 import { cn } from "@/lib/utils";
@@ -60,6 +64,22 @@ function Brand() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const { user } = useAccount();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  async function signOut() {
+    setSigningOut(true); setAuthError("");
+    try {
+      await queryClient.cancelQueries();
+      queryClient.clear();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      await navigate({ to: "/auth", search: { redirect: "/" }, replace: true });
+    } catch { setAuthError("Sign-out failed. Please try again."); }
+    finally { setSigningOut(false); }
+  }
   return (
     <div className="flex min-h-screen w-full bg-background">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-sidebar lg:flex">
@@ -92,6 +112,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
           <span className="font-display font-semibold">AuditVerse <span className="text-cyan">AI</span></span>
         </header>
+        {user && <div className="flex flex-wrap items-center justify-end gap-3 border-b px-4 py-2 lg:px-10">
+          <Button asChild variant="link" className="max-w-full truncate"><Link to="/settings">{user.email}</Link></Button>
+          <Button variant="outline" size="sm" onClick={signOut} disabled={signingOut}>{signingOut ? <Loader2 className="animate-spin" /> : <LogOut />}Sign out</Button>
+          {authError && <p role="alert" className="text-sm text-destructive">{authError}</p>}
+        </div>}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</main>
       </div>
     </div>

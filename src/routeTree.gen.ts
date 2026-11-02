@@ -9,109 +9,109 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcademyRouteImport } from './routes/academy'
-import { Route as AiLabRouteImport } from './routes/ai-lab'
-import { Route as CertificationsRouteImport } from './routes/certifications'
-import { Route as DictionaryRouteImport } from './routes/dictionary'
-import { Route as EvidenceRouteImport } from './routes/evidence'
-import { Route as FrameworksRouteImport } from './routes/frameworks'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SimulatorRouteImport } from './routes/simulator'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAcademyRouteImport } from './routes/_authenticated/academy'
+import { Route as AuthenticatedAiLabRouteImport } from './routes/_authenticated/ai-lab'
+import { Route as AuthenticatedCertificationsRouteImport } from './routes/_authenticated/certifications'
+import { Route as AuthenticatedDictionaryRouteImport } from './routes/_authenticated/dictionary'
+import { Route as AuthenticatedEvidenceRouteImport } from './routes/_authenticated/evidence'
+import { Route as AuthenticatedFrameworksRouteImport } from './routes/_authenticated/frameworks'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedSimulatorRouteImport } from './routes/_authenticated/simulator'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+  id: '/_authenticated/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyRoute = AcademyRouteImport.update({
-  id: '/academy',
+const AuthenticatedAcademyRoute = AuthenticatedAcademyRouteImport.update({
+  id: '/_authenticated/academy',
   path: '/academy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AiLabRoute = AiLabRouteImport.update({
-  id: '/ai-lab',
+const AuthenticatedAiLabRoute = AuthenticatedAiLabRouteImport.update({
+  id: '/_authenticated/ai-lab',
   path: '/ai-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CertificationsRoute = CertificationsRouteImport.update({
-  id: '/certifications',
-  path: '/certifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DictionaryRoute = DictionaryRouteImport.update({
-  id: '/dictionary',
+const AuthenticatedCertificationsRoute =
+  AuthenticatedCertificationsRouteImport.update({
+    id: '/_authenticated/certifications',
+    path: '/certifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedDictionaryRoute = AuthenticatedDictionaryRouteImport.update({
+  id: '/_authenticated/dictionary',
   path: '/dictionary',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EvidenceRoute = EvidenceRouteImport.update({
-  id: '/evidence',
+const AuthenticatedEvidenceRoute = AuthenticatedEvidenceRouteImport.update({
+  id: '/_authenticated/evidence',
   path: '/evidence',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FrameworksRoute = FrameworksRouteImport.update({
-  id: '/frameworks',
+const AuthenticatedFrameworksRoute = AuthenticatedFrameworksRouteImport.update({
+  id: '/_authenticated/frameworks',
   path: '/frameworks',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/_authenticated/reports',
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/_authenticated/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SimulatorRoute = SimulatorRouteImport.update({
-  id: '/simulator',
+const AuthenticatedSimulatorRoute = AuthenticatedSimulatorRouteImport.update({
+  id: '/_authenticated/simulator',
   path: '/simulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
-  '/ai-lab': typeof AiLabRoute
-  '/certifications': typeof CertificationsRoute
-  '/dictionary': typeof DictionaryRoute
-  '/evidence': typeof EvidenceRoute
-  '/frameworks': typeof FrameworksRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/simulator': typeof SimulatorRoute
+  '/academy': typeof AuthenticatedAcademyRoute
+  '/ai-lab': typeof AuthenticatedAiLabRoute
+  '/certifications': typeof AuthenticatedCertificationsRoute
+  '/dictionary': typeof AuthenticatedDictionaryRoute
+  '/evidence': typeof AuthenticatedEvidenceRoute
+  '/frameworks': typeof AuthenticatedFrameworksRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/simulator': typeof AuthenticatedSimulatorRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
-  '/ai-lab': typeof AiLabRoute
-  '/certifications': typeof CertificationsRoute
-  '/dictionary': typeof DictionaryRoute
-  '/evidence': typeof EvidenceRoute
-  '/frameworks': typeof FrameworksRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/simulator': typeof SimulatorRoute
+  '/academy': typeof AuthenticatedAcademyRoute
+  '/ai-lab': typeof AuthenticatedAiLabRoute
+  '/certifications': typeof AuthenticatedCertificationsRoute
+  '/dictionary': typeof AuthenticatedDictionaryRoute
+  '/evidence': typeof AuthenticatedEvidenceRoute
+  '/frameworks': typeof AuthenticatedFrameworksRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/simulator': typeof AuthenticatedSimulatorRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
-  '/ai-lab': typeof AiLabRoute
-  '/certifications': typeof CertificationsRoute
-  '/dictionary': typeof DictionaryRoute
-  '/evidence': typeof EvidenceRoute
-  '/frameworks': typeof FrameworksRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/simulator': typeof SimulatorRoute
+  '/_authenticated/academy': typeof AuthenticatedAcademyRoute
+  '/_authenticated/ai-lab': typeof AuthenticatedAiLabRoute
+  '/_authenticated/certifications': typeof AuthenticatedCertificationsRoute
+  '/_authenticated/dictionary': typeof AuthenticatedDictionaryRoute
+  '/_authenticated/evidence': typeof AuthenticatedEvidenceRoute
+  '/_authenticated/frameworks': typeof AuthenticatedFrameworksRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/simulator': typeof AuthenticatedSimulatorRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/academy'
     | '/ai-lab'
     | '/certifications'
@@ -121,9 +121,9 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/simulator'
+    | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/academy'
     | '/ai-lab'
     | '/certifications'
@@ -133,119 +133,120 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/simulator'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/academy'
-    | '/ai-lab'
-    | '/certifications'
-    | '/dictionary'
-    | '/evidence'
-    | '/frameworks'
-    | '/reports'
-    | '/settings'
-    | '/simulator'
+    | '/_authenticated/academy'
+    | '/_authenticated/ai-lab'
+    | '/_authenticated/certifications'
+    | '/_authenticated/dictionary'
+    | '/_authenticated/evidence'
+    | '/_authenticated/frameworks'
+    | '/_authenticated/reports'
+    | '/_authenticated/settings'
+    | '/_authenticated/simulator'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AcademyRoute: typeof AcademyRoute
-  AiLabRoute: typeof AiLabRoute
-  CertificationsRoute: typeof CertificationsRoute
-  DictionaryRoute: typeof DictionaryRoute
-  EvidenceRoute: typeof EvidenceRoute
-  FrameworksRoute: typeof FrameworksRoute
-  ReportsRoute: typeof ReportsRoute
-  SettingsRoute: typeof SettingsRoute
-  SimulatorRoute: typeof SimulatorRoute
+  AuthenticatedAcademyRoute: typeof AuthenticatedAcademyRoute
+  AuthenticatedAiLabRoute: typeof AuthenticatedAiLabRoute
+  AuthenticatedCertificationsRoute: typeof AuthenticatedCertificationsRoute
+  AuthenticatedDictionaryRoute: typeof AuthenticatedDictionaryRoute
+  AuthenticatedEvidenceRoute: typeof AuthenticatedEvidenceRoute
+  AuthenticatedFrameworksRoute: typeof AuthenticatedFrameworksRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedSimulatorRoute: typeof AuthenticatedSimulatorRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy': {
-      id: '/academy'
+    '/_authenticated/academy': {
+      id: '/_authenticated/academy'
       path: '/academy'
       fullPath: '/academy'
-      preLoaderRoute: typeof AcademyRouteImport
+      preLoaderRoute: typeof AuthenticatedAcademyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ai-lab': {
-      id: '/ai-lab'
+    '/_authenticated/ai-lab': {
+      id: '/_authenticated/ai-lab'
       path: '/ai-lab'
       fullPath: '/ai-lab'
-      preLoaderRoute: typeof AiLabRouteImport
+      preLoaderRoute: typeof AuthenticatedAiLabRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/certifications': {
-      id: '/certifications'
+    '/_authenticated/certifications': {
+      id: '/_authenticated/certifications'
       path: '/certifications'
       fullPath: '/certifications'
-      preLoaderRoute: typeof CertificationsRouteImport
+      preLoaderRoute: typeof AuthenticatedCertificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dictionary': {
-      id: '/dictionary'
+    '/_authenticated/dictionary': {
+      id: '/_authenticated/dictionary'
       path: '/dictionary'
       fullPath: '/dictionary'
-      preLoaderRoute: typeof DictionaryRouteImport
+      preLoaderRoute: typeof AuthenticatedDictionaryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/evidence': {
-      id: '/evidence'
+    '/_authenticated/evidence': {
+      id: '/_authenticated/evidence'
       path: '/evidence'
       fullPath: '/evidence'
-      preLoaderRoute: typeof EvidenceRouteImport
+      preLoaderRoute: typeof AuthenticatedEvidenceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/frameworks': {
-      id: '/frameworks'
+    '/_authenticated/frameworks': {
+      id: '/_authenticated/frameworks'
       path: '/frameworks'
       fullPath: '/frameworks'
-      preLoaderRoute: typeof FrameworksRouteImport
+      preLoaderRoute: typeof AuthenticatedFrameworksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reports': {
-      id: '/reports'
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
       path: '/reports'
       fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/simulator': {
-      id: '/simulator'
+    '/_authenticated/simulator': {
+      id: '/_authenticated/simulator'
       path: '/simulator'
       fullPath: '/simulator'
-      preLoaderRoute: typeof SimulatorRouteImport
+      preLoaderRoute: typeof AuthenticatedSimulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AcademyRoute: AcademyRoute,
-  AiLabRoute: AiLabRoute,
-  CertificationsRoute: CertificationsRoute,
-  DictionaryRoute: DictionaryRoute,
-  EvidenceRoute: EvidenceRoute,
-  FrameworksRoute: FrameworksRoute,
-  ReportsRoute: ReportsRoute,
-  SettingsRoute: SettingsRoute,
-  SimulatorRoute: SimulatorRoute,
+  AuthenticatedAcademyRoute: AuthenticatedAcademyRoute,
+  AuthenticatedAiLabRoute: AuthenticatedAiLabRoute,
+  AuthenticatedCertificationsRoute: AuthenticatedCertificationsRoute,
+  AuthenticatedDictionaryRoute: AuthenticatedDictionaryRoute,
+  AuthenticatedEvidenceRoute: AuthenticatedEvidenceRoute,
+  AuthenticatedFrameworksRoute: AuthenticatedFrameworksRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedSimulatorRoute: AuthenticatedSimulatorRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
