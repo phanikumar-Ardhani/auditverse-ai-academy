@@ -17,3 +17,4 @@
 - Existing app pages live under the client-only `_authenticated` layout with unchanged URLs; `/auth` remains public so email confirmation can hydrate before navigation.
 - A single AuthProvider subscribes to identity transitions; protected server mutations use requireSupabaseAuth and user-scoped RLS, never user-supplied owner IDs or role writes.
 - Profiles are created by the existing signup trigger and display names are updated through a validated server function; user_roles is read-only to app users.
+- Password recovery is handled at the public auth page; only the single AuthProvider's verified PASSWORD_RECOVERY event unlocks password updates, never a URL flag or ordinary sign-in session.

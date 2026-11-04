@@ -1,4 +1,6 @@
 # Foundation roadmap
+- [x] Add scoped password recovery; automated security checks and browser checks pass, and existing account/profile/learner role and dashboard access remain intact.
+- [ ] Verify emailed recovery link and real password replacement/sign-in: requires the account owner's recovery email; do not replace their password for testing.
 - [x] Inspect existing profiles, roles, RLS and signup trigger for authentication.
 - [x] Implement email sign-up/sign-in/sign-out and protect existing pages.
 - [x] Reuse profiles and read-only user_roles with validated profile editing.
