@@ -9,8 +9,8 @@ import { credentialsSchema, signupSchema, safeDestination, recoveryEmailSchema, 
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({ redirect: safeDestination(search["redirect"]), mode: search["mode"] === "update-password" ? "update-password" : undefined }),
-  head: () => pageHead("Sign in", "Sign in or create your AuditVerse AI learning account."),
+  validateSearch: (search: Record<string, unknown>): { redirect: string; mode?: "update-password" } => ({ redirect: safeDestination(search["redirect"]), ...(search["mode"] === "update-password" ? { mode: "update-password" as const } : {}) }),
+  head: ({ matches }) => matches.at(-1)?.search.mode === "update-password" ? pageHead("Reset password", "Securely reset your AuditVerse AI account password.") : pageHead("Sign in", "Sign in or create your AuditVerse AI learning account."),
   component: AuthPage,
 });
 
