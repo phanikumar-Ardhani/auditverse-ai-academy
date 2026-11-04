@@ -11,11 +11,14 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(), invalidate: vi.fn(), reset: vi.fn(), update: vi.fn(), getUser: vi.fn(), signOut: vi.fn(), signIn: vi.fn(), subscribe: vi.fn(),
   callback: undefined as undefined | ((event: string, session: { user: { id: string } } | null) => void),
 }));
-vi.mock("@tanstack/react-router", () => ({
+vi.mock("@tanstack/react-router", () => {
+  const router = { navigate: mocks.navigate, invalidate: mocks.invalidate };
+  return {
   createFileRoute: () => (options: object) => ({ ...options, useSearch: () => mocks.search }),
   useNavigate: () => mocks.navigate,
-  useRouter: () => ({ navigate: mocks.navigate, invalidate: mocks.invalidate }),
-}));
+  useRouter: () => router,
+  };
+});
 vi.mock("@/components/auth/AuthProvider", async (original) => {
   const actual = await original<typeof import("@/components/auth/AuthProvider")>();
   return { ...actual, useAccount: vi.fn(() => mocks.account) };
